@@ -6,7 +6,7 @@ package planificadorobra;
 
 /**
  *
- * @author Usuario
+ * @author Daniel y Moises
  */
 public class PlanificadorObra {
 
