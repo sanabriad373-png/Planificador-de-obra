@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package planificadorobra;
+package Vista;
 
 /**
  *
@@ -29,8 +29,8 @@ public class VentanaInicio extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        ventanaPrincipal1 = new planificadorobra.VentanaPrincipal();
-        ventanaPrincipal2 = new planificadorobra.VentanaPrincipal();
+        ventanaPrincipal1 = new Vista.VentanaPrincipal();
+        ventanaPrincipal2 = new Vista.VentanaPrincipal();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -177,7 +177,7 @@ public class VentanaInicio extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private planificadorobra.VentanaPrincipal ventanaPrincipal1;
-    private planificadorobra.VentanaPrincipal ventanaPrincipal2;
+    private Vista.VentanaPrincipal ventanaPrincipal1;
+    private Vista.VentanaPrincipal ventanaPrincipal2;
     // End of variables declaration//GEN-END:variables
 }

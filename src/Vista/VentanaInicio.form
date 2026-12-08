@@ -2,9 +2,9 @@
 
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <NonVisualComponents>
-    <Component class="planificadorobra.VentanaPrincipal" name="ventanaPrincipal1">
+    <Component class="Vista.VentanaPrincipal" name="ventanaPrincipal1">
     </Component>
-    <Component class="planificadorobra.VentanaPrincipal" name="ventanaPrincipal2">
+    <Component class="Vista.VentanaPrincipal" name="ventanaPrincipal2">
     </Component>
   </NonVisualComponents>
   <Properties>
