@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vista;
+import javax.swing.JOptionPane;
+import modelo.*;
 
 /**
  *
@@ -11,13 +13,19 @@ package Vista;
 public class VentanaPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
-
+    private javax.swing.table.DefaultTableModel modeloTabla;
+    private PlantillaBase elementoActual;
     /**
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
         initComponents();
     setExtendedState(6);
+   modeloTabla = new javax.swing.table.DefaultTableModel(new String[]{"Tipo", "Largo", "Ancho/Alto", "Magnitud", "Costo"}, 0)
+  { 
+  @Override 
+  public boolean isCellEditable(int fila, int columna) { return false; } };
+    tablePartida.setModel(modeloTabla);
     }
 
     /**
@@ -51,9 +59,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ButtonAgreagar = new javax.swing.JButton();
         buttonLimpiar = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jRadioButton3 = new javax.swing.JRadioButton();
+        radioCimentacion = new javax.swing.JRadioButton();
+        radioMuro = new javax.swing.JRadioButton();
+        radioLosa = new javax.swing.JRadioButton();
         buttonModificar = new javax.swing.JButton();
         buttonEleminar = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
@@ -107,47 +115,54 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jLabel3.setText("Largo(m)");
 
         textLargo.setColumns(8);
+        textLargo.addActionListener(this::textLargoActionPerformed);
 
         jLabel4.setText("Ancho/Alto");
 
         textAnchoAlto.setColumns(8);
+        textAnchoAlto.addActionListener(this::textAnchoAltoActionPerformed);
 
         jLabel5.setText("Profundida/Espesor(m)");
 
         textProfundidadEspesor.setColumns(8);
+        textProfundidadEspesor.addActionListener(this::textProfundidadEspesorActionPerformed);
 
         jLabel6.setText("Costo Unitario($)");
 
         textCostoUnitario.setColumns(8);
+        textCostoUnitario.addActionListener(this::textCostoUnitarioActionPerformed);
 
         ButtonClacular.setBackground(new java.awt.Color(0, 153, 0));
         ButtonClacular.setForeground(new java.awt.Color(255, 255, 255));
         ButtonClacular.setText("Calcular ");
+        ButtonClacular.addActionListener(this::ButtonClacularActionPerformed);
 
         ButtonAgreagar.setBackground(new java.awt.Color(51, 0, 204));
         ButtonAgreagar.setForeground(new java.awt.Color(255, 255, 255));
         ButtonAgreagar.setText("Agregar");
+        ButtonAgreagar.addActionListener(this::ButtonAgreagarActionPerformed);
 
         buttonLimpiar.setBackground(new java.awt.Color(204, 0, 51));
         buttonLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         buttonLimpiar.setText("Limpiar");
+        buttonLimpiar.addActionListener(this::buttonLimpiarActionPerformed);
 
         jPanel5.setBackground(new java.awt.Color(200, 230, 201));
         jPanel5.setLayout(new java.awt.GridLayout(3, 1));
 
-        buttonGroup1.add(jRadioButton1);
-        jRadioButton1.setText("Cimentacion de Concreto");
-        jPanel5.add(jRadioButton1);
+        buttonGroup1.add(radioCimentacion);
+        radioCimentacion.setText("Cimentacion de Concreto");
+        jPanel5.add(radioCimentacion);
 
-        buttonGroup1.add(jRadioButton2);
-        jRadioButton2.setText("Muro de mampostería");
-        jPanel5.add(jRadioButton2);
+        buttonGroup1.add(radioMuro);
+        radioMuro.setText("Muro de mampostería");
+        jPanel5.add(radioMuro);
 
-        buttonGroup1.add(jRadioButton3);
-        jRadioButton3.setText("Losa de entrepiso");
-        jRadioButton3.setToolTipText("");
-        jRadioButton3.addActionListener(this::jRadioButton3ActionPerformed);
-        jPanel5.add(jRadioButton3);
+        buttonGroup1.add(radioLosa);
+        radioLosa.setText("Losa de entrepiso");
+        radioLosa.setToolTipText("");
+        radioLosa.addActionListener(this::radioLosaActionPerformed);
+        jPanel5.add(radioLosa);
 
         buttonModificar.setBackground(new java.awt.Color(255, 102, 0));
         buttonModificar.setForeground(new java.awt.Color(255, 255, 255));
@@ -179,18 +194,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addGap(135, 135, 135)
                                         .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jLabel4)
-                                        .addGroup(jPanel2Layout.createSequentialGroup()
-                                            .addComponent(jLabel6)
-                                            .addGap(45, 45, 45)
-                                            .addComponent(textCostoUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(jPanel2Layout.createSequentialGroup()
-                                            .addComponent(jLabel5)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                .addComponent(textAnchoAlto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(textProfundidadEspesor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))))
+                                    .addComponent(jLabel4)
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addComponent(jLabel6)
+                                        .addGap(45, 45, 45)
+                                        .addComponent(textCostoUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addComponent(jLabel5)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(textAnchoAlto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(textProfundidadEspesor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 324, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addComponent(ButtonClacular)
@@ -413,10 +427,85 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jRadioButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton3ActionPerformed
+    private void radioLosaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_radioLosaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton3ActionPerformed
+    }//GEN-LAST:event_radioLosaActionPerformed
 
+    private void ButtonClacularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonClacularActionPerformed
+        // TODO add your handling code here:
+        try{  
+        
+        double largo = Double.parseDouble(textLargo.getText());
+        double ancho = Double.parseDouble(textAnchoAlto.getText());
+        double costo = Double.parseDouble(textCostoUnitario.getText());
+        double profundidar = 0;
+       PlantillaBase elemento = null; 
+        
+         if (radioCimentacion.isSelected()) {
+          profundidar = Double.parseDouble(textProfundidadEspesor.getText());
+          CimentacionConcreto cimentacion  = new CimentacionConcreto("Cimentacion", largo, ancho, costo, profundidar);
+          cimentacion.setProfundidad(profundidar);
+          elemento = cimentacion;
+        }//fin del if
+         else if (radioMuro.isSelected()){ 
+         elemento = new MuroMamposteria( largo, ancho, costo);
+         }//fin del else if
+        elementoActual = elemento;
+        textArea.setText(String.format("%.2f", elemento.CalcularMetros()));
+        textcostoT.setText(String.format("%.2f", elemento.CalcularCostos()));
+        } catch (NumberFormatException e) { JOptionPane.showMessageDialog(this, "Escribe solo números válidos en todos los campos.");
+        } catch (IllegalArgumentException e) { JOptionPane.showMessageDialog(this, e.getMessage()); }
+    }//GEN-LAST:event_ButtonClacularActionPerformed
+
+    private void textLargoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textLargoActionPerformed
+        // TODO add your handling code here:
+        textAnchoAlto.requestFocus();
+    }//GEN-LAST:event_textLargoActionPerformed
+
+    private void textAnchoAltoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textAnchoAltoActionPerformed
+        // TODO add your handling code here:
+        textProfundidadEspesor.requestFocus();
+    }//GEN-LAST:event_textAnchoAltoActionPerformed
+
+    private void textProfundidadEspesorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textProfundidadEspesorActionPerformed
+        // TODO add your handling code here:
+        textCostoUnitario.requestFocus();
+    }//GEN-LAST:event_textProfundidadEspesorActionPerformed
+
+    private void textCostoUnitarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textCostoUnitarioActionPerformed
+        // TODO add your handling code here:
+        ButtonClacularActionPerformed(evt);
+    }//GEN-LAST:event_textCostoUnitarioActionPerformed
+
+    private void buttonLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonLimpiarActionPerformed
+        // TODO add your handling code here:
+    limpiarCampos();
+    
+    }//GEN-LAST:event_buttonLimpiarActionPerformed
+
+    private void ButtonAgreagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonAgreagarActionPerformed
+        // TODO add your handling code here:
+    if (elementoActual == null) { 
+        JOptionPane.showMessageDialog(this, "Primero calcula un elemento."); 
+        return; }
+
+    modeloTabla.addRow(new Object[]{elementoActual.getDescripcion(), elementoActual.getLargo(), elementoActual.getAncho(),
+    String.format("%.2f", elementoActual.CalcularMetros()), String.format("%.2f", elementoActual.CalcularCostos())});
+    elementoActual = null;
+    }//GEN-LAST:event_ButtonAgreagarActionPerformed
+private void limpiarCampos() {
+    textLargo.setText("");
+    textAnchoAlto.setText("");
+    textProfundidadEspesor.setText("");
+    textCostoUnitario.setText("");
+    textArea.setText("");
+    textcostoT.setText("");
+    textLargo.requestFocus();  
+    buttonGroup1.clearSelection();
+    checkDescuento.setSelected(false);
+    progressPesupuesto.setValue(0);
+    
+}
     /**
      * @param args the command line arguments
      */
@@ -475,15 +564,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JRadioButton jRadioButton3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JMenuItem jmenuGuardar;
     private vista.Pantalla pantalla1;
     private vista.Pantalla pantalla2;
     private javax.swing.JProgressBar progressPesupuesto;
+    private javax.swing.JRadioButton radioCimentacion;
+    private javax.swing.JRadioButton radioLosa;
+    private javax.swing.JRadioButton radioMuro;
     private javax.swing.JTable tablePartida;
     private javax.swing.JTextField textAnchoAlto;
     private javax.swing.JTextField textArea;
