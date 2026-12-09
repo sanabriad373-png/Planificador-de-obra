@@ -26,7 +26,8 @@ public class CimentacionConcreto extends PlantillaBase{
 
     //se heredo el metodo que valida el valor correcto al atributo y reporta el error si es necesario.
     public void setProfundidad(double profundidad) {
-        validarValor(profundidad, "Profundidad");    
+        validarValor(profundidad, "Profundidad");  
+        this.profundidad = profundidad;
     }
     
     //metodos sobreescritos
