@@ -5,6 +5,9 @@
 package Vista;
 
 import Vista.VentanaPrincipal;
+import java.io.*;
+import javax.swing.*;
+
 
 /**
  *
@@ -13,14 +16,35 @@ import Vista.VentanaPrincipal;
 public class VentanaResumen extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaResumen.class.getName());
+    private javax.swing.table.DefaultTableModel modeloFactura;
 
     /**
      * Creates new form VentanaResumen
      */
     public VentanaResumen() {
         initComponents();
-      setExtendedState(6);  
+      setExtendedState(6); 
+      modeloFactura = new javax.swing.table.DefaultTableModel(new String[]{"Descripción", "Cantidad", "Unidad", "Costo Unitario", "Sub-Total"}, 0);
+      jTable1.setModel(modeloFactura);
+      jTextField2.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+      jTextField1.setText(String.valueOf(System.currentTimeMillis() % 100000));
     }
+    public void cargarDatos(javax.swing.table.DefaultTableModel origen, boolean descuento) {
+     double subtotal = 0; 
+     for (int i = 0; i < origen.getRowCount(); i++) { String tipo = origen.getValueAt(i, 0).toString();
+     String magnitud = origen.getValueAt(i, 3).toString(); 
+     double costo = Double.parseDouble(origen.getValueAt(i, 4).toString());
+     subtotal += costo; 
+     String[] partes = magnitud.split(" ");
+     String unidad = partes.length > 1 ? partes[1] : "";
+     modeloFactura.addRow(new Object[]{tipo, partes[0], unidad, String.format("%.2f", costo / Double.parseDouble(partes[0])), String.format("%.2f", costo)});
+     }   
+     double desc = descuento ? subtotal * 0.05 : 0;
+     textSubtotal.setText(String.format("%.2f", subtotal));
+     textDescuento.setText(String.format("%.2f", desc));
+     textTotal.setText(String.format("%.2f", subtotal - desc)); 
+      }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -50,11 +74,11 @@ public class VentanaResumen extends javax.swing.JFrame {
         jTextField6 = new javax.swing.JTextField();
         jPanel5 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
+        textSubtotal = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        textDescuento = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        textTotal = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -93,6 +117,7 @@ public class VentanaResumen extends javax.swing.JFrame {
 
         jButton2.setBackground(new java.awt.Color(204, 255, 204));
         jButton2.setText("Exportar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel2.add(jButton2);
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
@@ -125,18 +150,18 @@ public class VentanaResumen extends javax.swing.JFrame {
 
         jLabel4.setText("Sub-Total");
         jPanel5.add(jLabel4);
-        jPanel5.add(jTextField4);
+        jPanel5.add(textSubtotal);
 
         jLabel3.setBackground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Descuento");
         jPanel5.add(jLabel3);
-        jPanel5.add(jTextField3);
+        jPanel5.add(textDescuento);
 
         jLabel5.setText("Total a Pagar");
         jPanel5.add(jLabel5);
 
-        jTextField5.addActionListener(this::jTextField5ActionPerformed);
-        jPanel5.add(jTextField5);
+        textTotal.addActionListener(this::textTotalActionPerformed);
+        jPanel5.add(textTotal);
 
         jLabel9.setFont(new java.awt.Font("Dubai", 2, 14)); // NOI18N
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -146,18 +171,15 @@ public class VentanaResumen extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 838, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 826, Short.MAX_VALUE)
             .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
@@ -182,21 +204,25 @@ public class VentanaResumen extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
+    private void textTotalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textTotalActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField5ActionPerformed
+    }//GEN-LAST:event_textTotalActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
@@ -204,6 +230,31 @@ public class VentanaResumen extends javax.swing.JFrame {
         this.dispose();
  
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        JFileChooser fc = new JFileChooser();
+        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;  
+        } 
+        File archivo = fc.getSelectedFile();
+        try (PrintWriter pw = new PrintWriter(new FileWriter(archivo))) { 
+            pw.println("Descripción;Cantidad;Unidad;Costo Unitario;Sub-Total");
+            for (int i = 0; i < modeloFactura.getRowCount(); i++) { 
+                for (int j = 0; j < modeloFactura.getColumnCount(); j++) {
+                    pw.print(modeloFactura.getValueAt(i, j));
+                    if (j < modeloFactura.getColumnCount() - 1) { 
+                        pw.print(";"); } } pw.println(); 
+            } 
+            pw.println("Sub-Total;" + textSubtotal.getText());
+            pw.println("Descuento;" + textDescuento.getText());
+            pw.println("Total a Pagar;" + textTotal.getText());
+            JOptionPane.showMessageDialog(this, "Factura exportada en: " + archivo.getAbsolutePath());
+        } 
+        catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "No se pudo exportar la factura."); 
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -252,9 +303,9 @@ public class VentanaResumen extends javax.swing.JFrame {
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
     private javax.swing.JTextField jTextField6;
+    private javax.swing.JTextField textDescuento;
+    private javax.swing.JTextField textSubtotal;
+    private javax.swing.JTextField textTotal;
     // End of variables declaration//GEN-END:variables
 }

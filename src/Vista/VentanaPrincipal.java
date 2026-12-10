@@ -5,7 +5,8 @@
 package Vista;
 import javax.swing.JOptionPane;
 import modelo.*;
-
+import java.io.*;
+import javax.swing.JFileChooser;
 /**
  *
  * @author Usuario
@@ -64,6 +65,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         radioLosa = new javax.swing.JRadioButton();
         buttonModificar = new javax.swing.JButton();
         buttonEleminar = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         textArea = new javax.swing.JTextField();
@@ -73,6 +75,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         textEstadoP = new javax.swing.JTextField();
         progressPesupuesto = new javax.swing.JProgressBar();
         checkDescuento = new javax.swing.JCheckBox();
+        jLabel11 = new javax.swing.JLabel();
+        textPresupuestoD = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablePartida = new javax.swing.JTable();
         jMenuBar1 = new javax.swing.JMenuBar();
@@ -108,7 +112,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(200, 230, 201));
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Entradas", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12))); // NOI18N
-        jPanel2.setPreferredSize(new java.awt.Dimension(600, 258));
+        jPanel2.setPreferredSize(new java.awt.Dimension(600, 600));
 
         jLabel2.setText("Tipo de Estructura:");
 
@@ -167,10 +171,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         buttonModificar.setBackground(new java.awt.Color(255, 102, 0));
         buttonModificar.setForeground(new java.awt.Color(255, 255, 255));
         buttonModificar.setText("Modificar");
+        buttonModificar.addActionListener(this::buttonModificarActionPerformed);
 
         buttonEleminar.setBackground(new java.awt.Color(153, 0, 0));
         buttonEleminar.setForeground(new java.awt.Color(255, 255, 255));
-        buttonEleminar.setText("Eliminar");
+        buttonEleminar.setText(" Eliminar Filas");
+        buttonEleminar.addActionListener(this::buttonEleminarActionPerformed);
+
+        jButton1.setBackground(new java.awt.Color(204, 204, 0));
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("Ver Resumen");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -179,43 +190,43 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jLabel2))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel3)
+                        .addGap(86, 86, 86)
+                        .addComponent(textLargo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel4)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel2))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel3)
-                                .addGap(86, 86, 86)
-                                .addComponent(textLargo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addContainerGap()
+                                .addComponent(jLabel5)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(textAnchoAlto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(textProfundidadEspesor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel6)
+                                .addGap(45, 45, 45)
+                                .addComponent(textCostoUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addGap(135, 135, 135)
-                                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(jLabel4)
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel6)
-                                        .addGap(45, 45, 45)
-                                        .addComponent(textCostoUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel5)
+                                        .addComponent(buttonLimpiar)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(ButtonClacular)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(textAnchoAlto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(textProfundidadEspesor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 324, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(ButtonClacular)
-                        .addGap(18, 18, 18)
-                        .addComponent(buttonEleminar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 112, Short.MAX_VALUE)
-                        .addComponent(buttonModificar)
-                        .addGap(94, 94, 94)
-                        .addComponent(buttonLimpiar)
-                        .addGap(18, 18, 18)
-                        .addComponent(ButtonAgreagar)))
+                                        .addComponent(jButton1)
+                                        .addGap(13, 13, 13))
+                                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                                .addComponent(buttonModificar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(buttonEleminar)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ButtonAgreagar)
                 .addContainerGap())
         );
 
@@ -244,17 +255,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(textProfundidadEspesor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(textCostoUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6))
+                .addGap(46, 46, 46)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(textCostoUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(52, 52, 52)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ButtonClacular)
+                    .addComponent(jButton1)
                     .addComponent(buttonLimpiar)
-                    .addComponent(ButtonAgreagar)
+                    .addComponent(ButtonClacular))
+                .addGap(25, 25, 25))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(buttonModificar)
-                    .addComponent(buttonEleminar, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(11, 11, 11))
+                    .addComponent(buttonEleminar, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ButtonAgreagar))
+                .addContainerGap())
         );
 
         jPanel4.add(jPanel2);
@@ -282,27 +298,28 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         checkDescuento.setText("Aplicar Descuento");
 
+        jLabel11.setText("Presupuesto Disponible($)");
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(progressPesupuesto, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(progressPesupuesto, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 618, Short.MAX_VALUE)
+                    .addComponent(checkDescuento)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel9)
-                                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel7))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(textArea, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(textcostoT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(textEstadoP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(checkDescuento))
-                        .addGap(0, 363, Short.MAX_VALUE)))
+                            .addComponent(jLabel9)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel11))
+                        .addGap(15, 15, 15)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(textPresupuestoD)
+                            .addComponent(textEstadoP, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)
+                            .addComponent(textcostoT)
+                            .addComponent(textArea))))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -320,11 +337,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
                     .addComponent(textEstadoP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(36, 36, 36)
+                .addGap(26, 26, 26)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel11)
+                    .addComponent(textPresupuestoD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23)
                 .addComponent(checkDescuento)
-                .addGap(30, 30, 30)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addComponent(progressPesupuesto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(76, Short.MAX_VALUE))
+                .addGap(47, 47, 47))
         );
 
         jPanel4.add(jPanel3);
@@ -357,11 +378,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(24, 24, 24)
+                .addContainerGap()
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
-                .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 360, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
+                .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 368, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 576, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -370,18 +391,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jmenuGuardar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jmenuGuardar.setText("Guardar");
+        jmenuGuardar.addActionListener(this::jmenuGuardarActionPerformed);
         jMenu1.add(jmenuGuardar);
 
         jMenuItem2.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_H, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem2.setText("Cargar");
+        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
         jMenu1.add(jMenuItem2);
 
         jMenuItem3.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_J, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem3.setText("Exportar");
+        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
         jMenu1.add(jMenuItem3);
 
         jMenuItem4.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_J, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem4.setText("Salir");
+        jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
         jMenu1.add(jMenuItem4);
 
         jMenuBar1.add(jMenu1);
@@ -390,18 +415,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jMenuItem5.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_K, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem5.setText("Limpiar Formulario");
+        jMenuItem5.addActionListener(this::jMenuItem5ActionPerformed);
         jMenu2.add(jMenuItem5);
 
         jMenuItem6.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem6.setText("Borrar Selecionado");
+        jMenuItem6.addActionListener(this::jMenuItem6ActionPerformed);
         jMenu2.add(jMenuItem6);
 
         jMenuBar1.add(jMenu2);
 
         jMenu3.setText("Ayuda");
+        jMenu3.addActionListener(this::jMenu3ActionPerformed);
 
         jMenuItem7.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_M, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem7.setText("Acerca De...");
+        jMenuItem7.addActionListener(this::jMenuItem7ActionPerformed);
         jMenu3.add(jMenuItem7);
 
         jMenuBar1.add(jMenu3);
@@ -433,7 +462,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void ButtonClacularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonClacularActionPerformed
         // TODO add your handling code here:
-        try{  
+        if (!tipoSeleccionado()) {
+            JOptionPane.showMessageDialog(this, "Elige un tipo de estructura.");
+            return;
+        }
+        try{
         
         double largo = Double.parseDouble(textLargo.getText());
         double ancho = Double.parseDouble(textAnchoAlto.getText());
@@ -450,11 +483,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
          else if (radioMuro.isSelected()){ 
          elemento = new MuroMamposteria( largo, ancho, costo);
          }//fin del else if
+         else if (radioLosa.isSelected()) { 
+             profundidar = Double.parseDouble(textProfundidadEspesor.getText()); 
+             LosaEntrepiso losa = new LosaEntrepiso("Losa", largo, ancho, costo, profundidar); 
+             elemento = losa; 
+         }//fin del else if
         elementoActual = elemento;
         textArea.setText(String.format("%.2f", elemento.CalcularMetros()));
         textcostoT.setText(String.format("%.2f", elemento.CalcularCostos()));
-        } catch (NumberFormatException e) { JOptionPane.showMessageDialog(this, "Escribe solo números válidos en todos los campos.");
-        } catch (IllegalArgumentException e) { JOptionPane.showMessageDialog(this, e.getMessage()); }
+        } 
+        catch (NumberFormatException e) { JOptionPane.showMessageDialog(this, "Escribe solo números válidos en todos los campos.");
+        } 
+        catch (IllegalArgumentException e) { JOptionPane.showMessageDialog(this, e.getMessage()); }
     }//GEN-LAST:event_ButtonClacularActionPerformed
 
     private void textLargoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textLargoActionPerformed
@@ -490,9 +530,132 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         return; }
 
     modeloTabla.addRow(new Object[]{elementoActual.getDescripcion(), elementoActual.getLargo(), elementoActual.getAncho(),
-    String.format("%.2f", elementoActual.CalcularMetros()), String.format("%.2f", elementoActual.CalcularCostos())});
+    String.format("%.2f", elementoActual.CalcularMetros()) + " " + elementoActual.getUnidad(),String.format("%.2f", elementoActual.CalcularCostos())});
     elementoActual = null;
+    actualizarPresupuesto();
     }//GEN-LAST:event_ButtonAgreagarActionPerformed
+
+    private void buttonEleminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonEleminarActionPerformed
+        // TODO add your handling code here:
+int fila = tablePartida.getSelectedRow();
+
+if (fila == -1) { JOptionPane.showMessageDialog(this, "Selecciona una fila de la tabla."); return; }
+
+modeloTabla.removeRow(fila);
+actualizarPresupuesto();
+    }//GEN-LAST:event_buttonEleminarActionPerformed
+
+    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+        // TODO add your handling code here:
+        limpiarCampos();
+    }//GEN-LAST:event_jMenuItem5ActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+        // TODO add your handling code here:
+        System.exit(0);
+    }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
+        // TODO add your handling code here:
+        buttonEleminar.doClick();
+    }//GEN-LAST:event_jMenuItem6ActionPerformed
+
+    private void jMenu3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenu3ActionPerformed
+
+    private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, 
+                "Planificador de Obra y Presupuesto\nDesarrollado por: Daniel Sanabria y Moises Bonilla\nVersión 1.0");
+    }//GEN-LAST:event_jMenuItem7ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+      VentanaResumen resumen = new VentanaResumen();
+      resumen.cargarDatos(modeloTabla, checkDescuento.isSelected());  
+      resumen.setVisible(true);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void buttonModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonModificarActionPerformed
+        // TODO add your handling code here:
+        int fila = tablePartida.getSelectedRow(); 
+        if (fila == -1) { JOptionPane.showMessageDialog(this, "Selecciona una fila para modificar."); 
+        return; }
+        textLargo.setText(modeloTabla.getValueAt(fila, 1).toString());
+        textAnchoAlto.setText(modeloTabla.getValueAt(fila, 2).toString());
+        String tipo = modeloTabla.getValueAt(fila, 0).toString();
+        if (tipo.contains("Cimentacion")) { 
+            radioCimentacion.setSelected(true);
+        } else { 
+            radioMuro.setSelected(true); 
+        }
+        modeloTabla.removeRow(fila);
+        actualizarPresupuesto();
+    }//GEN-LAST:event_buttonModificarActionPerformed
+
+    private void jmenuGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jmenuGuardarActionPerformed
+        // TODO add your handling code here:
+       JFileChooser fc = new JFileChooser();
+       if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) 
+       { 
+           return; } 
+       File archivo = fc.getSelectedFile();
+        try (PrintWriter pw = new PrintWriter(new FileWriter(archivo))) { 
+            for (int i = 0; i < modeloTabla.getRowCount(); i++) 
+            { 
+                for (int j = 0; j < modeloTabla.getColumnCount(); j++) { 
+                    pw.print(modeloTabla.getValueAt(i, j));
+                if (j < modeloTabla.getColumnCount() - 1) { pw.print(","); } 
+                } pw.println(); 
+            } 
+            JOptionPane.showMessageDialog(this, "Guardado en: " + archivo.getAbsolutePath());
+        } 
+        catch (IOException e) { JOptionPane.showMessageDialog(this, "No se pudo guardar el archivo."); 
+         }
+    }//GEN-LAST:event_jmenuGuardarActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        // TODO add your handling code here:
+        JFileChooser fc = new JFileChooser();
+        if (fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION)  {
+            return; } 
+        File archivo = fc.getSelectedFile();
+        
+        try (BufferedReader br = new BufferedReader(new FileReader(archivo))) { 
+            modeloTabla.setRowCount(0);
+            String linea;
+            while ((linea = br.readLine()) != null) { 
+                modeloTabla.addRow(linea.split(",")); 
+            } 
+            JOptionPane.showMessageDialog(this, "Datos cargados.");
+        } 
+        catch (IOException e) { 
+          e.printStackTrace();  JOptionPane.showMessageDialog(this, "No se pudo cargar el archivo."); 
+        }
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        // TODO add your handling code here:
+      JFileChooser fc = new JFileChooser();
+      if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+          return; 
+      } 
+      File archivo = fc.getSelectedFile();
+      try (PrintWriter pw = new PrintWriter(new FileWriter(archivo))) {
+          pw.println("Tipo;Largo;Ancho;Magnitud;Costo");
+          for (int i = 0; i < modeloTabla.getRowCount(); i++){ 
+              for (int j = 0; j < modeloTabla.getColumnCount(); j++) { 
+                  pw.print(modeloTabla.getValueAt(i, j)); 
+                  if (j < modeloTabla.getColumnCount() - 1) {
+                      pw.print(";"); } } pw.println(); 
+          } 
+          JOptionPane.showMessageDialog(this, "Exportado en: " + archivo.getAbsolutePath());
+      }
+      catch (IOException e) {
+          JOptionPane.showMessageDialog(this, "No se pudo exportar el archivo."); 
+      }  
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
 private void limpiarCampos() {
     textLargo.setText("");
     textAnchoAlto.setText("");
@@ -504,8 +667,24 @@ private void limpiarCampos() {
     buttonGroup1.clearSelection();
     checkDescuento.setSelected(false);
     progressPesupuesto.setValue(0);
+}//fin de limpiarCampos
+
+private void actualizarPresupuesto() { 
+    double gastado = 0;
     
-}
+    for (int i = 0; i < modeloTabla.getRowCount(); i++) { 
+        gastado += Double.parseDouble(modeloTabla.getValueAt(i, 4).toString());
+    } 
+    double presupuesto = Double.parseDouble(textPresupuestoD.getText());
+    int porcentaje = (int) Math.min(100, gastado * 100 / presupuesto); 
+    progressPesupuesto.setValue(porcentaje);
+    textEstadoP.setText(gastado <= presupuesto ? "Dentro del presupuesto" : "Presupuesto excedido");
+}//fin del la funcion actualizarPresupuesto
+
+private boolean tipoSeleccionado() {
+return radioCimentacion.isSelected() || radioMuro.isSelected() || radioLosa.isSelected();
+}//fin de la funcion tipoSeleccionado
+
     /**
      * @param args the command line arguments
      */
@@ -539,8 +718,10 @@ private void limpiarCampos() {
     private javax.swing.JButton buttonLimpiar;
     private javax.swing.JButton buttonModificar;
     private javax.swing.JCheckBox checkDescuento;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -579,6 +760,7 @@ private void limpiarCampos() {
     private javax.swing.JTextField textCostoUnitario;
     private javax.swing.JTextField textEstadoP;
     private javax.swing.JTextField textLargo;
+    private javax.swing.JTextField textPresupuestoD;
     private javax.swing.JTextField textProfundidadEspesor;
     private javax.swing.JTextField textcostoT;
     // End of variables declaration//GEN-END:variables

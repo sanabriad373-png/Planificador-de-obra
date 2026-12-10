@@ -6,6 +6,12 @@
     </Component>
     <Component class="Vista.VentanaPrincipal" name="ventanaPrincipal2">
     </Component>
+    <Component class="Vista.VentanaPrincipal" name="ventanaPrincipal3">
+    </Component>
+    <Component class="Vista.VentanaPrincipal" name="ventanaPrincipal4">
+    </Component>
+    <Component class="Vista.VentanaPrincipal" name="ventanaPrincipal5">
+    </Component>
   </NonVisualComponents>
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>

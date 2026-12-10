@@ -31,6 +31,9 @@ public class VentanaInicio extends javax.swing.JFrame {
 
         ventanaPrincipal1 = new Vista.VentanaPrincipal();
         ventanaPrincipal2 = new Vista.VentanaPrincipal();
+        ventanaPrincipal3 = new Vista.VentanaPrincipal();
+        ventanaPrincipal4 = new Vista.VentanaPrincipal();
+        ventanaPrincipal5 = new Vista.VentanaPrincipal();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -179,5 +182,8 @@ public class VentanaInicio extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private Vista.VentanaPrincipal ventanaPrincipal1;
     private Vista.VentanaPrincipal ventanaPrincipal2;
+    private Vista.VentanaPrincipal ventanaPrincipal3;
+    private Vista.VentanaPrincipal ventanaPrincipal4;
+    private Vista.VentanaPrincipal ventanaPrincipal5;
     // End of variables declaration//GEN-END:variables
 }
