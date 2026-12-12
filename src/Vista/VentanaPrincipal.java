@@ -11,14 +11,16 @@ import javax.swing.JFileChooser;
  *
  * @author Usuario
  */
+
 public class VentanaPrincipal extends javax.swing.JFrame {
-    
+    // Modelo de la tabla y elemento que se está calculando
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
     private javax.swing.table.DefaultTableModel modeloTabla;
     private PlantillaBase elementoActual;
     /**
      * Creates new form VentanaPrincipal
      */
+    // Constructor: abre la ventana maximizada y prepara la tabla sin edición directa 
     public VentanaPrincipal() {
         initComponents();
     setExtendedState(6);
@@ -88,6 +90,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenu2 = new javax.swing.JMenu();
         jMenuItem5 = new javax.swing.JMenuItem();
         jMenuItem6 = new javax.swing.JMenuItem();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItem8 = new javax.swing.JMenuItem();
         jMenu3 = new javax.swing.JMenu();
         jMenuItem7 = new javax.swing.JMenuItem();
 
@@ -99,6 +103,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setSize(new java.awt.Dimension(1000, 700));
 
         jPanel1.setBackground(new java.awt.Color(25, 45, 85));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(212, 175, 55), 10));
 
         jLabel1.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
@@ -178,7 +183,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         buttonEleminar.setText(" Eliminar Filas");
         buttonEleminar.addActionListener(this::buttonEleminarActionPerformed);
 
-        jButton1.setBackground(new java.awt.Color(204, 204, 0));
+        jButton1.setBackground(new java.awt.Color(102, 102, 0));
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Ver Resumen");
         jButton1.addActionListener(this::jButton1ActionPerformed);
@@ -221,7 +226,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                                         .addComponent(jButton1)
                                         .addGap(13, 13, 13))
                                     .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
                                 .addComponent(buttonModificar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(buttonEleminar)))))
@@ -282,16 +287,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jLabel7.setText("Area/Volumen");
 
         textArea.setEditable(false);
+        textArea.setBackground(new java.awt.Color(204, 204, 255));
         textArea.setColumns(10);
 
         jLabel8.setText("Costo Total($)");
 
         textcostoT.setEditable(false);
+        textcostoT.setBackground(new java.awt.Color(204, 204, 255));
         textcostoT.setColumns(10);
 
         jLabel9.setText("Estado del  Presupuesto");
 
         textEstadoP.setEditable(false);
+        textEstadoP.setBackground(new java.awt.Color(204, 204, 255));
         textEstadoP.setColumns(10);
 
         progressPesupuesto.setStringPainted(true);
@@ -306,7 +314,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(progressPesupuesto, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 618, Short.MAX_VALUE)
+                    .addComponent(progressPesupuesto, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 608, Short.MAX_VALUE)
                     .addComponent(checkDescuento)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -370,7 +378,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 1268, Short.MAX_VALUE)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 1248, Short.MAX_VALUE)
                     .addComponent(jScrollPane1))
                 .addContainerGap())
             .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -423,6 +431,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenuItem6.addActionListener(this::jMenuItem6ActionPerformed);
         jMenu2.add(jMenuItem6);
 
+        jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        jMenuItem1.setText("Vaciar Tabla");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        jMenu2.add(jMenuItem1);
+
+        jMenuItem8.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_B, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        jMenuItem8.setText("Ver Grafica");
+        jMenuItem8.addActionListener(this::jMenuItem8ActionPerformed);
+        jMenu2.add(jMenuItem8);
+
         jMenuBar1.add(jMenu2);
 
         jMenu3.setText("Ayuda");
@@ -459,7 +477,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void radioLosaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_radioLosaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_radioLosaActionPerformed
-
+  // Botón Calcular: valida los datos, crea el elemento y muestra metros y costo
     private void ButtonClacularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonClacularActionPerformed
         // TODO add your handling code here:
         if (!tipoSeleccionado()) {
@@ -474,6 +492,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         double profundidar = 0;
        PlantillaBase elemento = null; 
         
+       // Al dar Enter en cada campo, el cursor pasa al siguiente; el último calcula
          if (radioCimentacion.isSelected()) {
           profundidar = Double.parseDouble(textProfundidadEspesor.getText());
           CimentacionConcreto cimentacion  = new CimentacionConcreto("Cimentacion", largo, ancho, costo, profundidar);
@@ -516,13 +535,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
         ButtonClacularActionPerformed(evt);
     }//GEN-LAST:event_textCostoUnitarioActionPerformed
-
+    // Botón Limpiar: borra todos los campos
     private void buttonLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonLimpiarActionPerformed
         // TODO add your handling code here:
     limpiarCampos();
     
     }//GEN-LAST:event_buttonLimpiarActionPerformed
-
+// Botón Agregar: pasa el elemento calculado a la tabla y actualiza el presupuesto
     private void ButtonAgreagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonAgreagarActionPerformed
         // TODO add your handling code here:
     if (elementoActual == null) { 
@@ -534,7 +553,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     elementoActual = null;
     actualizarPresupuesto();
     }//GEN-LAST:event_ButtonAgreagarActionPerformed
-
+// Botón Eliminar: quita la fila seleccionada de la tabla
     private void buttonEleminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonEleminarActionPerformed
         // TODO add your handling code here:
 int fila = tablePartida.getSelectedRow();
@@ -544,39 +563,39 @@ if (fila == -1) { JOptionPane.showMessageDialog(this, "Selecciona una fila de la
 modeloTabla.removeRow(fila);
 actualizarPresupuesto();
     }//GEN-LAST:event_buttonEleminarActionPerformed
-
+// Menú Gestión: limpiar formulario
     private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
         // TODO add your handling code here:
         limpiarCampos();
     }//GEN-LAST:event_jMenuItem5ActionPerformed
-
+// Menú Archivo: salir del programa
     private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
         // TODO add your handling code here:
         System.exit(0);
     }//GEN-LAST:event_jMenuItem4ActionPerformed
-
+// Menú Archivo: salir del programa
     private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
         // TODO add your handling code here:
         buttonEleminar.doClick();
     }//GEN-LAST:event_jMenuItem6ActionPerformed
-
+// Menú Gestión: eliminar la fila seleccionada
     private void jMenu3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenu3ActionPerformed
-
+// Menú Ayuda: muestra los datos del programa y sus autores
     private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
         // TODO add your handling code here:
         JOptionPane.showMessageDialog(this, 
                 "Planificador de Obra y Presupuesto\nDesarrollado por: Daniel Sanabria y Moises Bonilla\nVersión 1.0");
     }//GEN-LAST:event_jMenuItem7ActionPerformed
-
+// Botón Ver Resumen: abre la factura con los datos de la tabla
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
       VentanaResumen resumen = new VentanaResumen();
       resumen.cargarDatos(modeloTabla, checkDescuento.isSelected());  
       resumen.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
-
+// Botón Modificar: devuelve la fila seleccionada a los campos para editarla
     private void buttonModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonModificarActionPerformed
         // TODO add your handling code here:
         int fila = tablePartida.getSelectedRow(); 
@@ -594,6 +613,7 @@ actualizarPresupuesto();
         actualizarPresupuesto();
     }//GEN-LAST:event_buttonModificarActionPerformed
 
+    // Menú Archivo, Guardar: escribe la tabla en un archivo CSV separado por comas
     private void jmenuGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jmenuGuardarActionPerformed
         // TODO add your handling code here:
        JFileChooser fc = new JFileChooser();
@@ -615,6 +635,7 @@ actualizarPresupuesto();
          }
     }//GEN-LAST:event_jmenuGuardarActionPerformed
 
+    // Menú Archivo, Cargar: lee un archivo CSV y llena la tabla
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
         // TODO add your handling code here:
         JFileChooser fc = new JFileChooser();
@@ -628,6 +649,7 @@ actualizarPresupuesto();
             while ((linea = br.readLine()) != null) { 
                 modeloTabla.addRow(linea.split(",")); 
             } 
+            actualizarPresupuesto();
             JOptionPane.showMessageDialog(this, "Datos cargados.");
         } 
         catch (IOException e) { 
@@ -635,6 +657,7 @@ actualizarPresupuesto();
         }
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
+    // Menú Archivo, Exportar: guarda la tabla en CSV con encabezado, para abrir en Excel
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
         // TODO add your handling code here:
       JFileChooser fc = new JFileChooser();
@@ -656,7 +679,28 @@ actualizarPresupuesto();
           JOptionPane.showMessageDialog(this, "No se pudo exportar el archivo."); 
       }  
     }//GEN-LAST:event_jMenuItem3ActionPerformed
-private void limpiarCampos() {
+
+    
+    // Menú Gestión, Vaciar tabla: borra todas las filas
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+        modeloTabla.setRowCount(0);
+        actualizarPresupuesto();
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    
+    // Menú Gestión, Ver gráfica: abre la ventana con las barras de costos
+    private void jMenuItem8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem8ActionPerformed
+        // TODO add your handling code here:
+        VentanaGrafica grafica = new VentanaGrafica();
+        grafica.cargarDatos(modeloTabla);
+        grafica.setVisible(true);
+        grafica.setSize(800, 500);
+        grafica.setLocationRelativeTo(null);
+    }//GEN-LAST:event_jMenuItem8ActionPerformed
+
+    // Función: deja el formulario en blanco, sin tocar la tabla
+    private void limpiarCampos() {
     textLargo.setText("");
     textAnchoAlto.setText("");
     textProfundidadEspesor.setText("");
@@ -669,18 +713,26 @@ private void limpiarCampos() {
     progressPesupuesto.setValue(0);
 }//fin de limpiarCampos
 
+    // Función: suma los costos de la tabla y actualiza la barra y el estado del presupuesto
 private void actualizarPresupuesto() { 
     double gastado = 0;
     
     for (int i = 0; i < modeloTabla.getRowCount(); i++) { 
         gastado += Double.parseDouble(modeloTabla.getValueAt(i, 4).toString());
     } 
-    double presupuesto = Double.parseDouble(textPresupuestoD.getText());
+    double presupuesto;
+try {
+    presupuesto = Double.parseDouble(textPresupuestoD.getText());
+} catch (NumberFormatException e) {
+    JOptionPane.showMessageDialog(this, "Escribe tu presupuesto disponible, solo números.");
+    return;
+}
     int porcentaje = (int) Math.min(100, gastado * 100 / presupuesto); 
     progressPesupuesto.setValue(porcentaje);
     textEstadoP.setText(gastado <= presupuesto ? "Dentro del presupuesto" : "Presupuesto excedido");
 }//fin del la funcion actualizarPresupuesto
 
+// Función: devuelve verdadero si hay un tipo de estructura elegido
 private boolean tipoSeleccionado() {
 return radioCimentacion.isSelected() || radioMuro.isSelected() || radioLosa.isSelected();
 }//fin de la funcion tipoSeleccionado
@@ -734,12 +786,14 @@ return radioCimentacion.isSelected() || radioMuro.isSelected() || radioLosa.isSe
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JMenuItem jMenuItem5;
     private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JMenuItem jMenuItem7;
+    private javax.swing.JMenuItem jMenuItem8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

@@ -16,11 +16,15 @@ import javax.swing.*;
 public class VentanaResumen extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaResumen.class.getName());
+  
+    // Modelo de la tabla de la factura
     private javax.swing.table.DefaultTableModel modeloFactura;
+    
 
     /**
      * Creates new form VentanaResumen
      */
+    // Constructor: prepara la tabla y pone la fecha y el número de factura automáticos
     public VentanaResumen() {
         initComponents();
       setExtendedState(6); 
@@ -29,6 +33,8 @@ public class VentanaResumen extends javax.swing.JFrame {
       jTextField2.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
       jTextField1.setText(String.valueOf(System.currentTimeMillis() % 100000));
     }
+    
+    // Copia las filas de la tabla principal a la factura y calcula subtotal, descuento del 5% y total
     public void cargarDatos(javax.swing.table.DefaultTableModel origen, boolean descuento) {
      double subtotal = 0; 
      for (int i = 0; i < origen.getRowCount(); i++) { String tipo = origen.getValueAt(i, 0).toString();
@@ -223,14 +229,14 @@ public class VentanaResumen extends javax.swing.JFrame {
     private void textTotalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textTotalActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_textTotalActionPerformed
-
+// Copia las filas de la tabla principal a la factura y calcula subtotal, descuento del 5% y total
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
         new VentanaPrincipal().setVisible(true);
         this.dispose();
  
     }//GEN-LAST:event_jButton3ActionPerformed
-
+// Botón Exportar: guarda la factura en un archivo CSV para abrir en Excel
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
         JFileChooser fc = new JFileChooser();
