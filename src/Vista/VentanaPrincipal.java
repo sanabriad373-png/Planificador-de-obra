@@ -358,6 +358,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jPanel4.add(jPanel3);
 
+        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+
         tablePartida.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -391,8 +393,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 368, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 576, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 540, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42))
         );
 
         jMenu1.setText("Archivo");
@@ -718,7 +720,9 @@ private void actualizarPresupuesto() {
     double gastado = 0;
     
     for (int i = 0; i < modeloTabla.getRowCount(); i++) { 
-        gastado += Double.parseDouble(modeloTabla.getValueAt(i, 4).toString());
+        Object celda = modeloTabla.getValueAt(i, 4);
+       if (celda == null) { continue; }
+       try { gastado += Double.parseDouble(celda.toString()); } catch (NumberFormatException e) { }
     } 
     double presupuesto;
 try {
