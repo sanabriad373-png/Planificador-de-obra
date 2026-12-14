@@ -17,6 +17,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
     private javax.swing.table.DefaultTableModel modeloTabla;
     private PlantillaBase elementoActual;
+    private java.util.ArrayList<PlantillaBase> listaElementos = new java.util.ArrayList<>();
     /**
      * Creates new form VentanaPrincipal
      */
@@ -552,6 +553,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     modeloTabla.addRow(new Object[]{elementoActual.getDescripcion(), elementoActual.getLargo(), elementoActual.getAncho(),
     String.format("%.2f", elementoActual.CalcularMetros()) + " " + elementoActual.getUnidad(),String.format("%.2f", elementoActual.CalcularCostos())});
+    listaElementos.add(elementoActual);
     elementoActual = null;
     actualizarPresupuesto();
     }//GEN-LAST:event_ButtonAgreagarActionPerformed
@@ -563,6 +565,9 @@ int fila = tablePartida.getSelectedRow();
 if (fila == -1) { JOptionPane.showMessageDialog(this, "Selecciona una fila de la tabla."); return; }
 
 modeloTabla.removeRow(fila);
+if (fila < listaElementos.size()) {
+    listaElementos.remove(fila);
+}
 actualizarPresupuesto();
     }//GEN-LAST:event_buttonEleminarActionPerformed
 // Menú Gestión: limpiar formulario
@@ -612,6 +617,9 @@ actualizarPresupuesto();
             radioMuro.setSelected(true); 
         }
         modeloTabla.removeRow(fila);
+       if (fila < listaElementos.size()) {
+    listaElementos.remove(fila);
+}
         actualizarPresupuesto();
     }//GEN-LAST:event_buttonModificarActionPerformed
 
@@ -647,6 +655,7 @@ actualizarPresupuesto();
         
         try (BufferedReader br = new BufferedReader(new FileReader(archivo))) { 
             modeloTabla.setRowCount(0);
+            listaElementos.clear();
             String linea;
             while ((linea = br.readLine()) != null) { 
                 modeloTabla.addRow(linea.split(",")); 
@@ -687,6 +696,7 @@ actualizarPresupuesto();
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
         // TODO add your handling code here:
         modeloTabla.setRowCount(0);
+        listaElementos.clear();
         actualizarPresupuesto();
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
